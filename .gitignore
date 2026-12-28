@@ -1,0 +1,7 @@
+data/mitdb/
+data/mitdb_cache.mat
+results/partial_*.mat
+results/logs/
+*.aux
+*.log
+octave-workspace

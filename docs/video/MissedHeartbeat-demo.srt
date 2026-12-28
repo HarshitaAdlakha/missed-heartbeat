@@ -1,0 +1,63 @@
+1
+00:00:00,400 --> 00:00:04,331
+This is the live demonstration that ships with the code.
+
+2
+00:00:04,331 --> 00:00:08,614
+In GNU Octave, change to the code folder and type e c g demo.
+
+3
+00:00:08,614 --> 00:00:15,072
+It takes one patient, record two thirty three, through the whole chain
+in about two minutes.
+
+4
+00:00:16,272 --> 00:00:24,495
+First, the patient: thirty minutes of E C G with every beat labelled
+by cardiologists, many of them ventricular.
+
+5
+00:00:25,695 --> 00:00:26,849
+Next, the source.
+
+6
+00:00:26,849 --> 00:00:36,893
+The entropy of the samples and of their differences, and the Huffman
+code that sends the same signal in fewer than half the bits, with
+nothing lost.
+
+7
+00:00:38,093 --> 00:00:39,512
+Then the channel.
+
+8
+00:00:39,512 --> 00:00:44,271
+Simulated B P S K errors agree with the textbook formula.
+
+9
+00:00:45,471 --> 00:00:47,190
+Now the whole link, live.
+
+10
+00:00:47,190 --> 00:00:56,746
+The record goes through four links and is scored like a monitor would
+score it: missed beats, false beats, and false pause alarms per hour.
+
+11
+00:00:56,746 --> 00:01:00,458
+Note how blanking trades false beats for pause alarms.
+
+12
+00:01:01,658 --> 00:01:07,841
+Finally the big picture: the minimum received power for every design,
+from the full study.
+
+13
+00:01:09,041 --> 00:01:14,508
+And this is what it looks like: ten seconds of the same patient after
+each link.
+
+14
+00:01:14,508 --> 00:01:23,253
+Spikes from P C M errors become false beats; Huffman errors distort a
+whole second; the coded link at much lower power is clean.

@@ -1,0 +1,357 @@
+# Created by Octave 11.3.0, Sun Dec 06 13:29:59 2026 UTC
+# name: T
+# type: scalar struct
+# ndims: 2
+ 1 1
+# length: 6
+# name: rec
+# type: cell
+# rows: 1
+# columns: 22
+# name: <cell-element>
+# type: sq_string
+# elements: 1
+# length: 3
+100
+
+
+
+# name: <cell-element>
+# type: sq_string
+# elements: 1
+# length: 3
+103
+
+
+
+# name: <cell-element>
+# type: sq_string
+# elements: 1
+# length: 3
+105
+
+
+
+# name: <cell-element>
+# type: sq_string
+# elements: 1
+# length: 3
+111
+
+
+
+# name: <cell-element>
+# type: sq_string
+# elements: 1
+# length: 3
+113
+
+
+
+# name: <cell-element>
+# type: sq_string
+# elements: 1
+# length: 3
+117
+
+
+
+# name: <cell-element>
+# type: sq_string
+# elements: 1
+# length: 3
+121
+
+
+
+# name: <cell-element>
+# type: sq_string
+# elements: 1
+# length: 3
+123
+
+
+
+# name: <cell-element>
+# type: sq_string
+# elements: 1
+# length: 3
+200
+
+
+
+# name: <cell-element>
+# type: sq_string
+# elements: 1
+# length: 3
+202
+
+
+
+# name: <cell-element>
+# type: sq_string
+# elements: 1
+# length: 3
+210
+
+
+
+# name: <cell-element>
+# type: sq_string
+# elements: 1
+# length: 3
+212
+
+
+
+# name: <cell-element>
+# type: sq_string
+# elements: 1
+# length: 3
+213
+
+
+
+# name: <cell-element>
+# type: sq_string
+# elements: 1
+# length: 3
+214
+
+
+
+# name: <cell-element>
+# type: sq_string
+# elements: 1
+# length: 3
+219
+
+
+
+# name: <cell-element>
+# type: sq_string
+# elements: 1
+# length: 3
+221
+
+
+
+# name: <cell-element>
+# type: sq_string
+# elements: 1
+# length: 3
+222
+
+
+
+# name: <cell-element>
+# type: sq_string
+# elements: 1
+# length: 3
+228
+
+
+
+# name: <cell-element>
+# type: sq_string
+# elements: 1
+# length: 3
+231
+
+
+
+# name: <cell-element>
+# type: sq_string
+# elements: 1
+# length: 3
+232
+
+
+
+# name: <cell-element>
+# type: sq_string
+# elements: 1
+# length: 3
+233
+
+
+
+# name: <cell-element>
+# type: sq_string
+# elements: 1
+# length: 3
+234
+
+
+
+
+
+# name: Hx
+# type: matrix
+# rows: 22
+# columns: 1
+ 6.4055673912569224
+ 7.2015862972318008
+ 7.7280778173811857
+ 7.5609882733388769
+ 7.8387014377369368
+ 7.3915702484069197
+ 7.569709185331102
+ 6.969346388281437
+ 7.6732657057522529
+ 7.0534406048598921
+ 7.0946707879263764
+ 7.8868620122906226
+ 8.8802230695138142
+ 7.8317620929050848
+ 8.5324086816011135
+ 7.0839957904509738
+ 7.1059230488413974
+ 7.7841005569209383
+ 7.4014620293155922
+ 6.9317000986037742
+ 8.5176984379308145
+ 7.3946016975973556
+
+
+# name: Hd
+# type: matrix
+# rows: 22
+# columns: 1
+ 3.8383237509856811
+ 4.0860131416232983
+ 4.5277398075533508
+ 4.2985410696183495
+ 4.3679146348443139
+ 3.9824366081504854
+ 3.6429320904959988
+ 4.013625711148868
+ 4.6509754521253663
+ 4.1824402146179747
+ 4.0987876635246376
+ 4.866123340347686
+ 5.2480047159570766
+ 4.6155053643242647
+ 4.1237510113011107
+ 4.2979222538099995
+ 4.0720835706518193
+ 4.4078846781306638
+ 3.8884211355177309
+ 3.7495490055317613
+ 4.8074296606803042
+ 4.05897990539715
+
+
+# name: Lavg
+# type: matrix
+# rows: 22
+# columns: 1
+ 3.956849975694257
+ 4.1743670861657884
+ 4.6183180425774895
+ 4.4067114715391327
+ 4.4918494741471768
+ 4.0578430389123374
+ 3.8168072284508368
+ 4.0993665074576189
+ 4.7619719287957469
+ 4.2625051119221595
+ 4.1884968248211791
+ 5.0405234608291734
+ 5.5848949451770462
+ 4.7059221135965554
+ 4.2251930956257375
+ 4.3584827043418546
+ 4.1372171081566984
+ 4.4872460435651513
+ 3.9990061651710276
+ 3.8528892969853161
+ 4.9092878803077182
+ 4.1636802753107665
+
+
+# name: esc
+# type: matrix
+# rows: 22
+# columns: 1
+ 0
+ 1.0802552488830933e-05
+ 9.2593307047122285e-06
+ 0
+ 0.001337973286830917
+ 0
+ 0
+ 0
+ 0
+ 0
+ 1.5432217841187046e-06
+ 0
+ 0.00016975439625305751
+ 0
+ 6.1728871364748184e-06
+ 0
+ 0
+ 3.0864435682374092e-06
+ 0
+ 0
+ 0
+ 0
+
+
+# name: rate
+# type: matrix
+# rows: 22
+# columns: 1
+ 1431.5091412742381
+ 1509.597783933518
+ 1668.9761772853185
+ 1593.0094182825485
+ 1623.5739612188365
+ 1467.7656509695291
+ 1381.2337950138503
+ 1482.6725761772852
+ 1720.5479224376732
+ 1541.2393351800554
+ 1514.6703601108034
+ 1820.5479224376732
+ 2015.9772853185596
+ 1700.4260387811635
+ 1527.8443213296398
+ 1575.6952908587257
+ 1496.2609418282548
+ 1621.9213296398891
+ 1446.6432132963989
+ 1394.1872576177286
+ 1773.4343490304709
+ 1505.7612188365651
+
+
+
+
+# name: huffInfo
+# type: scalar struct
+# ndims: 2
+ 1 1
+# length: 4
+# name: nsym
+# type: scalar
+227
+
+
+# name: maxLen
+# type: scalar
+16
+
+
+# name: avgLenTrain
+# type: scalar
+4.4179820819337063
+
+
+# name: kraft
+# type: scalar
+1
+
+
+
+

@@ -1,0 +1,10 @@
+pcm_none     show: Eb/N0  10.0 dB  C/N0  46.0 dB-Hz | blank: Eb/N0  11.0  C/N0  47.0 | info   3960 b/s coded   3960 b/s
+pcm_ham      show: Eb/N0  10.0 dB  C/N0  46.0 dB-Hz | blank: Eb/N0  11.0  C/N0  47.0 | info   3960 b/s coded   6930 b/s
+pcm_bch      show: Eb/N0   9.0 dB  C/N0  45.0 dB-Hz | blank: Eb/N0  10.0  C/N0  46.0 | info   3960 b/s coded   8490 b/s
+pcm_convH    show: Eb/N0   6.0 dB  C/N0  42.0 dB-Hz | blank: Eb/N0   8.0  C/N0  44.0 | info   3960 b/s coded   7932 b/s
+pcm_convS    show: Eb/N0   4.0 dB  C/N0  40.0 dB-Hz | blank: Eb/N0   6.0  C/N0  42.0 | info   3960 b/s coded   7932 b/s
+huff_none    show: Eb/N0   9.0 dB  C/N0  41.0 dB-Hz | blank: Eb/N0  11.0  C/N0  43.0 | info   1582 b/s coded   1582 b/s
+huff_ham     show: Eb/N0   8.0 dB  C/N0  40.0 dB-Hz | blank: Eb/N0  11.0  C/N0  43.0 | info   1582 b/s coded   2772 b/s
+huff_bch     show: Eb/N0   8.0 dB  C/N0  40.0 dB-Hz | blank: Eb/N0  10.0  C/N0  42.0 | info   1582 b/s coded   3397 b/s
+huff_convH   show: Eb/N0   6.0 dB  C/N0  38.0 dB-Hz | blank: Eb/N0   7.0  C/N0  39.0 | info   1582 b/s coded   3177 b/s
+huff_convS   show: Eb/N0   3.0 dB  C/N0  35.0 dB-Hz | blank: Eb/N0   5.0  C/N0  37.0 | info   1582 b/s coded   3177 b/s

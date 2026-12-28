@@ -1,0 +1,175 @@
+1
+00:00:00,400 --> 00:00:03,531
+When does a bit error become a missed heartbeat?
+
+2
+00:00:03,531 --> 00:00:10,642
+This is a study of wireless E C G patches, and of what the radio link
+does to what a clinician actually sees.
+
+3
+00:00:11,842 --> 00:00:18,536
+A patch that streams E C G to a phone can follow a patient home, but
+its radio is the weakest part.
+
+4
+00:00:18,536 --> 00:00:21,916
+Engineers describe the link by its bit error rate.
+
+5
+00:00:21,916 --> 00:00:30,570
+A clinician never sees bits: they see a trace, a heart rate and
+alarms, produced by a beat detector running on whatever arrived.
+
+6
+00:00:30,570 --> 00:00:36,250
+One flipped top bit draws a five millivolt spike that the detector
+counts as a beat.
+
+7
+00:00:36,250 --> 00:00:44,566
+And alarms are already a problem: in one study of intensive care
+patients, almost nine in ten arrhythmia alarms were false.
+
+8
+00:00:45,766 --> 00:01:01,602
+We send every second of twenty-two annotated patients through a
+complete simulated link: two source codes, four channel-coding options
+and an uncoded baseline, on a plain noise channel and on a fading
+channel for a patient who walks or rests.
+
+9
+00:01:01,602 --> 00:01:13,315
+The output goes to a Pan Tompkins beat detector, and we score it
+against the cardiologists' labels with the A A M I E C 57 protocol,
+the same one used to certify E C G algorithms.
+
+10
+00:01:14,515 --> 00:01:25,237
+At the same bit error rate, uncoded P C M adds six hundred and forty
+five false beats per patient hour and gets the heart rate wrong a
+third of the time.
+
+11
+00:01:25,237 --> 00:01:28,461
+The compressed link adds a hundred and twelve.
+
+12
+00:01:28,461 --> 00:01:32,665
+Yet the usual waveform measure, P R D, says P C M is better.
+
+13
+00:01:32,665 --> 00:01:41,495
+Worse, spikes inside a real pause are counted as beats, so the uncoded
+P C M link hid ninety seven percent of the true pauses.
+
+14
+00:01:42,695 --> 00:01:57,197
+We then rank every design by the received carrier to noise density it
+needs to meet a clinical target: at most ten extra missed and ten
+extra false beats per hour, and the heart rate right in ninety nine
+percent of windows.
+
+15
+00:01:57,197 --> 00:02:04,416
+Compression plus a soft decision convolutional code needs thirty five
+d B hertz; uncoded P C M needs forty six.
+
+16
+00:02:04,416 --> 00:02:11,179
+That is eleven d B, a twelve fold saving in transmit power: four from
+compression and seven from coding.
+
+17
+00:02:12,379 --> 00:02:22,209
+On a Rayleigh fading channel, like a patch on a walking patient, the
+best design needs thirty eight d B hertz and uncoded P C M needs
+seventy six.
+
+18
+00:02:22,209 --> 00:02:27,662
+The gap grows from eleven to thirty eight d B, about six thousand
+times in power.
+
+19
+00:02:27,662 --> 00:02:31,298
+Interleaving within each packet is worth eighteen d B.
+
+20
+00:02:31,298 --> 00:02:37,964
+And a patient at rest is harder than one who walks, because a slow
+fade can swallow a whole packet.
+
+21
+00:02:39,164 --> 00:02:44,029
+When the receiver knows a packet failed, it can show it anyway or
+blank it.
+
+22
+00:02:44,029 --> 00:02:47,273
+Showing adds false beats and can hide real pauses.
+
+23
+00:02:47,273 --> 00:02:54,019
+Blanking removes false beats but raises hundreds of false pause alarms
+per hour at the edge of coverage.
+
+24
+00:02:54,019 --> 00:02:56,355
+Neither is acceptable at the margin.
+
+25
+00:02:56,355 --> 00:03:04,334
+A third option is to report signal loss and pause rhythm alarms for
+those seconds, a choice that belongs to the clinicians.
+
+26
+00:03:05,534 --> 00:03:06,700
+Four take aways.
+
+27
+00:03:06,700 --> 00:03:10,343
+Specify and test a cardiac link in clinical units.
+
+28
+00:03:10,343 --> 00:03:17,920
+Compress, interleave, and protect with a soft decision code; the cost
+lands on the phone, not the patch.
+
+29
+00:03:17,920 --> 00:03:26,591
+Do not trust a single bit error rate target: designs that are
+clinically equal differ a hundred fold in bit error rate.
+
+30
+00:03:26,591 --> 00:03:30,234
+And settle the display policy with the clinicians.
+
+31
+00:03:31,434 --> 00:03:39,186
+Every block was checked against theory first: six modulation schemes,
+three channel codes and the fading channel.
+
+32
+00:03:39,186 --> 00:03:49,545
+The code is plain MATLAB without toolboxes, runs in GNU Octave, uses
+fixed seeds, and every number in the paper can be regenerated from the
+repository.
+
+33
+00:03:50,745 --> 00:03:59,653
+The limits are clear: an idealised fading channel, a B P S K modem,
+one detector, and our own clinical thresholds.
+
+34
+00:03:59,653 --> 00:04:10,124
+Next come measured body channels, interleaving across packets, a G F S
+K modem, a larger dataset and a blind reading by cardiologists.
+
+35
+00:04:10,124 --> 00:04:12,859
+The code and results are on GitHub.
+
+36
+00:04:12,859 --> 00:04:13,641
+Thank you.

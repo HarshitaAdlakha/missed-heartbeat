@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When Does a Bit Error Become a Missed Heartbeat?</title>
+<meta name="description" content="22 MIT-BIH patients sent through 10 simulated wearable ECG radio links on AWGN and body-worn fading channels, scored the way a heart monitor would score them.">
+<meta property="og:title" content="When Does a Bit Error Become a Missed Heartbeat?">
+<meta property="og:description" content="Diagnosis-aware coding and modulation for wearable ECG telemetry: missed and false beats, false pause alarms and heart-rate error instead of bit error rate.">
+<meta property="og:image" content="https://parasadlakha.github.io/missed-heartbeat/img/social-cover.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 17h7l3-8 5 15 3-7h10' fill='none' stroke='%23b22222' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+  :root { --paper: #f1f1ec; --card: #fbfbf8; --ink: #111; --ink-2: #3b3b38; --muted: #7b7b74; --line: #d7d7cf; --accent: #ffd6d6; --red: #b22222;
+    --display: "Inter Tight", "Helvetica Neue", Arial, sans-serif; --mono: "JetBrains Mono", ui-monospace, Consolas, monospace; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--display); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .bar { position: sticky; top: 0; z-index: 10; height: 52px; display: flex; border-bottom: 1px solid var(--ink); background: var(--paper); }
+  .brand { display: flex; align-items: center; padding: 0 18px; border-right: 1px solid var(--ink); font-weight: 700; font-size: 18px; letter-spacing: -.02em; }
+  .bar nav { display: flex; margin-left: auto; }
+  .bar nav a { display: flex; align-items: center; padding: 0 16px; border-left: 1px solid var(--ink); font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; }
+  .bar nav a.cta { background: var(--accent); font: 600 15px var(--display); letter-spacing: 0; text-transform: none; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+  .label { font: 500 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .hero { padding: 64px 0 36px; text-align: center; }
+  .hero h1 { font-size: clamp(44px, 7vw, 100px); line-height: .95; letter-spacing: -.05em; font-weight: 600; margin: 20px 0 0; }
+  .hero h1 em { font-style: normal; background: var(--accent); padding: 0 .08em; }
+  .hero p { font-size: 21px; line-height: 1.45; color: var(--ink-2); max-width: 780px; margin: 26px auto 0; }
+  .links { display: flex; justify-content: center; flex-wrap: wrap; gap: 24px; margin-top: 34px; }
+  .links a { font-size: 22px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+  .win { background: var(--card); border: 1px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); margin-top: 34px; }
+  .win > header { display: flex; justify-content: space-between; background: var(--ink); color: var(--paper); padding: 7px 12px; font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .win img, .win video { display: block; width: 100%; }
+  .ticker { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--ink); margin-top: 48px; background: var(--card); }
+  .ticker div { padding: 18px 20px; border-right: 1px solid var(--line); }
+  .ticker div:last-child { border-right: 0; }
+  .ticker b { display: block; font-size: 42px; letter-spacing: -.04em; font-weight: 600; line-height: 1; }
+  .ticker span { font: 500 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  section.block { padding: 80px 0 0; }
+  h2 { font-size: clamp(34px, 4.6vw, 62px); line-height: 1; letter-spacing: -.045em; font-weight: 600; margin: 14px 0 0; max-width: 960px; }
+  .lead { font-size: 20px; line-height: 1.55; color: var(--ink-2); max-width: 860px; margin-top: 18px; }
+  table { border-collapse: collapse; width: 100%; margin-top: 24px; background: var(--card); border: 1px solid var(--ink); font-size: 16px; }
+  th, td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; }
+  th { font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  tr.best td { background: var(--accent); font-weight: 600; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .card { background: var(--card); border: 1px solid var(--ink); padding: 22px; }
+  .card h3 { margin: 0 0 8px; font-size: 22px; letter-spacing: -.02em; }
+  .card p { margin: 0; line-height: 1.5; color: var(--ink-2); }
+  pre { background: #18181e; color: #cfe8cf; padding: 18px; font: 14px var(--mono); overflow-x: auto; border: 1px solid var(--ink); }
+  footer { margin: 90px 0 40px; padding-top: 22px; border-top: 1px solid var(--ink); font: 12px var(--mono); color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  @media (max-width: 760px) { .ticker, .grid2 { grid-template-columns: 1fr 1fr; } .bar nav a:not(.cta) { display: none; } }
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="brand">Missed Heartbeat</div>
+  <nav>
+    <a href="#finding">Finding</a><a href="#method">Method</a><a href="#fading">Fading</a><a href="#policy">Display policy</a><a href="#run">Run it</a>
+    <a class="cta" href="report/MissedHeartbeat-paper.pdf">Read the paper</a>
+  </nav>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="label">Wearable ECG telemetry · digital communications · clinical evaluation</div>
+    <h1>When does a bit error become a <em>missed heartbeat?</em></h1>
+    <p>We sent 22 annotated patients from the MIT-BIH Arrhythmia Database through ten simulated wearable ECG radio links, on a plain noise channel and on a body-worn fading channel, and scored what arrived the way a heart monitor would: missed and false beats, false pause alarms, and wrong heart rates.</p>
+    <div class="links">
+      <a href="report/MissedHeartbeat-paper.pdf">Paper (PDF)</a>
+      <a href="video/MissedHeartbeat-pitch.mp4">Pitch video</a>
+      <a href="video/MissedHeartbeat-demo.mp4">Demo</a>
+      <a href="slides/MissedHeartbeat-slides.pdf">Slides</a>
+      <a href="https://github.com/ParasAdlakha/missed-heartbeat">Code</a>
+    </div>
+  </div>
+
+  <div class="win">
+    <header><span>Pitch, narrated</span><span>about 4 minutes</span></header>
+    <video controls preload="metadata" poster="img/social-cover.png" src="video/MissedHeartbeat-pitch.mp4"></video>
+  </div>
+
+  <div class="ticker">
+    <div><b>39,710</b><span>packets per operating point</span></div>
+    <div><b>11 dB</b><span>best vs worst design, AWGN</span></div>
+    <div><b>38 dB</b><span>best vs worst, walking patient</span></div>
+    <div><b>97%</b><span>true pauses hidden by spikes</span></div>
+  </div>
+
+  <section class="block" id="finding">
+    <div class="label">The finding</div>
+    <h2>Same bit error rate, very different harm.</h2>
+    <p class="lead">At a bit error rate of 2.4&times;10<sup>&minus;3</sup>, uncoded 11-bit PCM adds 645 false beats per patient-hour and shows the wrong heart rate in 36% of 10-second windows. DPCM with Huffman coding, at the same bit error rate, adds 112 and is wrong 5.6% of the time. The usual waveform metric, PRD, ranks them the other way round. Spikes from PCM errors inside a real pause are counted as beats, so the uncoded PCM link hid 97% of the 33 true pauses.</p>
+    <table>
+      <tr><th>Design</th><th>C/N<sub>0</sub> needed, AWGN</th><th>C/N<sub>0</sub> needed, walking (fading)</th></tr>
+      <tr><td>PCM, uncoded</td><td>46 dB-Hz</td><td>76 dB-Hz</td></tr>
+      <tr><td>PCM + BCH (15,7)</td><td>45 dB-Hz</td><td>56 dB-Hz</td></tr>
+      <tr><td>Huffman, uncoded</td><td>41 dB-Hz</td><td>64 dB-Hz</td></tr>
+      <tr><td>Huffman + convolutional, hard</td><td>38 dB-Hz</td><td>44 dB-Hz</td></tr>
+      <tr class="best"><td>Huffman + convolutional K=7, soft</td><td>35 dB-Hz</td><td>38 dB-Hz</td></tr>
+    </table>
+    <p class="lead">Lowest received carrier-to-noise density at which each design adds at most 10 missed and 10 false beats per patient-hour and keeps the heart rate within 10 beats/min in 99% of windows. All ten designs are in Table I of the paper.</p>
+  </section>
+
+  <section class="block" id="method">
+    <div class="label">Method</div>
+    <h2>A complete link, scored against cardiologists.</h2>
+    <div class="win"><header><span>Simulated telemetry chain</span><span>Fig. 1</span></header><img src="img/fig1_system.png" alt="Block diagram of the simulated telemetry chain"></div>
+    <div class="grid2" style="margin-top:28px">
+      <div class="card"><h3>Patients</h3><p>MIT-BIH Arrhythmia Database, MLII lead, inter-patient split of de Chazal et al.: the Huffman code is trained on 22 patients and every result comes from 22 others, 11 patient-hours, 9.2 scored.</p></div>
+      <div class="card"><h3>Links</h3><p>PCM or DPCM + Huffman, crossed with no coding, Hamming (7,4), BCH (15,7) and a K=7 convolutional code with hard or soft Viterbi decoding. BPSK on AWGN and on Rayleigh fading with Clarke's spectrum.</p></div>
+      <div class="card"><h3>Scoring</h3><p>Pan&ndash;Tompkins detector, ANSI/AAMI EC57 matching (&plusmn;150 ms, first 5 min excluded). Excess missed and false beats per patient-hour, false pause alarms (3 s), heart-rate error &gt; 10 beats/min.</p></div>
+      <div class="card"><h3>Checked</h3><p>Six modulations, three codes and the fading channel agree with closed-form results before any patient is simulated.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="fading">
+    <div class="label">Body-worn fading</div>
+    <h2>On a walking patient, coding is no longer optional.</h2>
+    <p class="lead">With Rayleigh fading at 8.2 Hz Doppler (1 m/s at 2.45 GHz), the best design loses only 3 dB while uncoded links lose 23 to 30 dB. Interleaving inside each packet is worth 18 dB. A patient at rest needs 9 dB more than a walking one, because a slow fade can swallow a whole packet.</p>
+    <div class="win"><header><span>Bit errors and clinical cost on fading</span><span>Fig. 9</span></header><img src="img/fig9_fading.png" alt="BER and clinical cost on the fading channel"></div>
+  </section>
+
+  <section class="block" id="policy">
+    <div class="label">Display policy</div>
+    <h2>What to show for a lost packet is a clinical decision.</h2>
+    <p class="lead">Showing corrupted packets adds false beats and can hide real pauses. Blanking them removes false beats but raises hundreds of false pause alarms per hour near the edge of coverage. A receiver that knows a packet failed could instead report signal loss and suspend rhythm alarms for those seconds.</p>
+    <div class="win"><header><span>False pause alarms and heart-rate error</span><span>Fig. 7</span></header><img src="img/fig7_alarms_hr.png" alt="False pause alarms and heart-rate error"></div>
+  </section>
+
+  <section class="block" id="run">
+    <div class="label">Run it yourself</div>
+    <h2>Plain MATLAB, runs in GNU Octave.</h2>
+<pre>git clone https://github.com/ParasAdlakha/missed-heartbeat
+cd missed-heartbeat
+sh fetch_mitdb.sh            # MIT-BIH from PhysioNet (ODC-By 1.0)
+cd code
+octave --eval "build_cache; ecg_demo"   # 2-minute live walkthrough on one patient
+octave --eval "make_figures; target_table"</pre>
+    <p class="lead">More: <a href="report/MissedHeartbeat-supplement.pdf">Supplementary Material</a> · <a href="report/MissedHeartbeat-extended-data.pdf">Extended data (all code and every operating point)</a> · <a href="slides/MissedHeartbeat-slides.pptx">Slides (PowerPoint)</a> · <a href="video/MissedHeartbeat-demo.mp4">Demo video</a></p>
+  </section>
+
+  <footer>
+    <span>Harshita Adlakha · Paras Adlakha · Bangalore Institute of Technology · Blue Marble Space Institute of Science · Cornell University</span>
+    <span>Code MIT · Data: MIT-BIH via PhysioNet (ODC-By 1.0)</span>
+  </footer>
+</div>
+</body>
+</html>
