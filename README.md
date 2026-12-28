@@ -65,7 +65,7 @@ PRD ranks the links the wrong way round. And spikes inside real pauses are count
 | Huffman + conv., hard | 38 | 39 | 44 | 50 |
 | **Huffman + conv., soft** | **35** | **37** | **38** | **41** |
 
-On AWGN the best design needs **11 dB less** than uncoded PCM (a 12.6-fold cut in radiated power): 4 dB from compression and 7 dB from coding. Observed coding gains follow the asymptotic textbook values (block codes 0–1 dB, convolutional 6 dB soft, 3–4 dB hard). Clinically equivalent designs differ by two orders of magnitude in BER and from 1.5% to 21.7% in PRD, so **no single BER or PRD target describes a clinically adequate link**.
+On AWGN the best design needs **11 dB less** (95% patient-bootstrap interval 10–11 dB) than uncoded PCM (a 12.6-fold cut in radiated power): 4 dB from compression and 7 dB from coding. Observed coding gains follow the asymptotic textbook values (block codes 0–1 dB, convolutional 6 dB soft, 3–4 dB hard). Clinically equivalent designs differ by two orders of magnitude in BER and from 1.5% to 21.7% in PRD, so **no single BER or PRD target describes a clinically adequate link**.
 
 ![Excess missed and false beats against received power](docs/img/fig6_cost_vs_cn0.png)
 
@@ -78,7 +78,7 @@ On AWGN the best design needs **11 dB less** than uncoded PCM (a 12.6-fold cut i
 | Walking, no interleaver | 56 dB-Hz |
 | At rest, interleaved | 47 dB-Hz |
 
-- Fading widens the best-to-worst gap from 11 dB to **38 dB** (about 6000× in power). The best design loses only 3 dB; uncoded links lose 23–30 dB.
+- Fading widens the best-to-worst gap from 11 dB to **38 dB** [36, 40] (about 6000× in power). The best design loses only 3 dB; uncoded links lose 23–30 dB.
 - Block codes, nearly useless on AWGN, gain **12–20 dB** once an interleaver turns each fade into scattered errors.
 - Interleaving is worth **18 dB**. A patient **at rest needs 9 dB more** than a walking one: a slow fade spans a whole packet.
 
@@ -150,6 +150,7 @@ target_table        % Table I (AWGN); see below for the fading column
 | 7 | `merge_results` | joins chunked runs |
 | 8 | `exp4_dsss` | spread spectrum against a jammer (supplement) |
 | 9 | `fig_strips`, `make_figures`, `target_table`, `appendix_tables` | figures and tables |
+| 10 | `bootstrap_ci` | patient-bootstrap 95% intervals of every threshold (about a minute) |
 
 Fading column of Table I:
 
@@ -180,7 +181,7 @@ target_table([], strcat('fad_', c), 'target_table_fading.txt')
 | Modulation and channel | `modem_awgn`, `fading_bpsk`, `dsss_bpsk` |
 | Clinical scoring | `pan_tompkins`, `clinical_metrics`, `agg` |
 | Experiments | `exp1_validation`, `exp4_dsss`, `exp5_entropy`, `exp6_fading_validation`, `run_ecg` |
-| Output | `make_figures`, `fig_strips`, `target_table`, `appendix_tables`, `merge_results` |
+| Output | `make_figures`, `fig_strips`, `target_table`, `appendix_tables`, `bootstrap_ci`, `merge_results` |
 
 ## What we learned
 
