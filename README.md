@@ -207,7 +207,7 @@ Full list in the paper. Key: Moody & Mark (2001), MIT-BIH · Goldberger et al. (
 
 ## LLM usage
 
-We used an AI assistant to help develop and analyse the code and to edit and format the text. All results are produced by the code in this repository.
+An AI assistant was used in places to help with code analysis and with formatting. All results are produced by the code in this repository.
 
 ## Licence
 
