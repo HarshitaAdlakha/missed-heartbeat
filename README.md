@@ -198,8 +198,8 @@ Flat Rayleigh fading with an ideal channel estimate and no body shadowing; BPSK 
 
 | | |
 |---|---|
-| **Harshita Adlakha** | Bangalore Institute of Technology, Bengaluru; Visiting Scholar, Blue Marble Space Institute of Science |
-| **Paras Adlakha** | Cornell University (corresponding author) |
+| **Harshita Adlakha** | Bangalore Institute of Technology, Bengaluru; Visiting Scholar, Blue Marble Space Institute of Science · ORCID [0009-0008-4987-8363](https://orcid.org/0009-0008-4987-8363) |
+| **Paras Adlakha** | Cornell University (corresponding author) · ORCID [0000-0002-8083-5352](https://orcid.org/0000-0002-8083-5352) |
 
 ## References
 
