@@ -4,7 +4,7 @@
 
 By **Harshita Adlakha** (Bangalore Institute of Technology; Blue Marble Space Institute of Science) and **Paras Adlakha** (Cornell University). Manuscript prepared for the *IEEE Journal of Biomedical and Health Informatics*.
 
-**▶ [Project page](https://parasadlakha.github.io/missed-heartbeat/)** · **📄 [Paper (PDF)](docs/report/MissedHeartbeat-paper.pdf)** · [Supplementary Material](docs/report/MissedHeartbeat-supplement.pdf) · [Extended data: all code and every operating point](docs/report/MissedHeartbeat-extended-data.pdf) · **🎬 [Pitch video, 4 min](docs/video/MissedHeartbeat-pitch.mp4)** · [Demo, 2 min](docs/video/MissedHeartbeat-demo.mp4) · **📑 [Slides (PDF)](docs/slides/MissedHeartbeat-slides.pdf)** · [PowerPoint](docs/slides/MissedHeartbeat-slides.pptx)
+**▶ [Project page](https://parasadlakha.github.io/missed-heartbeat/)** · **📄 [Paper (PDF)](docs/report/MissedHeartbeat-paper.pdf)** · [Supplementary Material](docs/report/MissedHeartbeat-supplement.pdf) · [Extended data: all code and every operating point](docs/report/MissedHeartbeat-extended-data.pdf) · **🎬 [Pitch video, 4 min](docs/video/MissedHeartbeat-pitch.mp4)** · [Demo, 1:24](docs/video/MissedHeartbeat-demo.mp4) · **📑 [Slides (PDF)](docs/slides/MissedHeartbeat-slides.pdf)** · [PowerPoint](docs/slides/MissedHeartbeat-slides.pptx)
 
 ![The simulated telemetry chain](docs/img/fig1_system.png)
 
